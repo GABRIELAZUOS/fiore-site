@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Fiore Cosmetics — A beleza que floresce de dentro para fora. Descubra produtos naturais e veganos para sua pele.">
+<meta property="og:title" content="Fiore Cosmetics">
+<meta property="og:description" content="Descubra sua rotina perfeita de beleza com produtos naturais e veganos.">
+<meta property="og:image" content="./logo.png">
+<title>Fiore Cosmetics — Beleza Natural</title>
+<link rel="icon" type="image/png" href="./logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --cream-light: #FAF7F2;
+    --rose: #C4908A;
+    --rose-deep: #A67068;
+    --rose-light: #E8C5C0;
+    --rose-pale: #F3DDD8;
+    --gold: #B8956A;
+    --gold-light: #D4B896;
+    --brown: #5C4033;
+    --brown-light: #7A5C4F;
+    --text: #3D2B1F;
+    --text-light: #8A7668;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ═══════════ NAV ═══════════ */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 18px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.5s ease;
+    background: transparent;
+  }
+  nav.scrolled {
+    background: rgba(245,240,232,0.94);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 1px 0 rgba(184,149,106,0.15);
+  }
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: var(--brown);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brown-light);
+    text-decoration: none;
+    font-weight: 300;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-mobile-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px;
+  }
+  .nav-mobile-btn span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--brown);
+    transition: all 0.3s;
+  }
+
+  /* ═══════════ HERO ═══════════ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 120px 30px 80px;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(232,197,192,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 20% 80%, rgba(184,149,106,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(196,144,138,0.1) 0%, transparent 50%);
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-logo {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 36px;
+    animation: floatIn 1.6s ease-out;
+    filter: drop-shadow(0 20px 40px rgba(166,112,104,0.15));
+  }
+  .hero-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: var(--brown);
+    margin-bottom: 6px;
+    animation: fadeUp 1.2s ease-out 0.3s both;
+  }
+  .hero-subtitle {
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 300;
+    margin-bottom: 44px;
+    animation: fadeUp 1.2s ease-out 0.5s both;
+  }
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-light);
+    max-width: 460px;
+    line-height: 1.8;
+    margin: 0 auto 44px;
+    animation: fadeUp 1.2s ease-out 0.7s both;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 16px 50px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.74rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: all 0.5s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: transparent;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+    z-index: -1;
+  }
+  .btn-primary:hover { color: var(--cream); }
+  .btn-primary:hover::before { transform: scaleX(1); }
+  .hero-cta { animation: fadeUp 1.2s ease-out 0.9s both; }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: fadeUp 1.2s ease-out 1.2s both;
+  }
+  .scroll-indicator span {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ═══════════ DIVIDER ═══════════ */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 8px 0;
+  }
+  .divider-line { width: 50px; height: 1px; background: var(--gold-light); }
+  .divider-diamond { width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); }
+
+  /* ═══════════ SECTIONS ═══════════ */
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 300;
+    color: var(--brown);
+    margin-bottom: 12px;
+  }
+  .section-header p {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    font-weight: 300;
+  }
+
+  /* ═══════════ PHILOSOPHY ═══════════ */
+  .philosophy {
+    padding: 110px 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    max-width: 1140px;
+    margin: 0 auto;
+    align-items: center;
+  }
+  .philosophy-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 300;
+    color: var(--brown);
+    margin-bottom: 26px;
+    line-height: 1.3;
+  }
+  .philosophy-text h2 em { color: var(--rose); font-style: italic; }
+  .philosophy-text p {
+    font-size: 0.92rem;
+    line-height: 2;
+    color: var(--text-light);
+    font-weight: 300;
+    margin-bottom: 18px;
+  }
+  .badges {
+    display: flex;
+    gap: 24px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .badge-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(184,149,106,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+  .philosophy-visual {
+    position: relative;
+    height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .petal-circle {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose-light) 0%, var(--cream) 50%, var(--gold-light) 100%);
+    position: relative;
+    animation: breathe 6s ease-in-out infinite;
+  }
+  .petal-circle::before {
+    content: '';
+    position: absolute;
+    inset: 18px;
+    border-radius: 50%;
+    border: 1px solid rgba(184,149,106,0.3);
+  }
+  .petal-circle::after {
+    content: '✿';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4.5rem;
+    color: var(--rose-deep);
+    opacity: 0.4;
+  }
+
+  /* ═══════════ PRODUCTS ═══════════ */
+  .products-section {
+    padding: 100px 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .product-card {
+    text-align: center;
+    padding: 44px 26px;
+    background: var(--cream-light);
+    border: 1px solid rgba(184,149,106,0.12);
+    transition: all 0.6s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 50px rgba(92,64,51,0.07);
+  }
+  .product-card:hover::before { opacity: 1; }
+  .product-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    transition: transform 0.5s ease;
+  }
+  .product-card:hover .product-icon { transform: scale(1.08); }
+  .product-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--brown);
+    margin-bottom: 10px;
+  }
+  .product-card p {
+    font-size: 0.82rem;
+    line-height: 1.8;
+    color: var(--text-light);
+    font-weight: 300;
+  }
+  .product-card .price {
+    display: inline-block;
+    margin-top: 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ═══════════ QUIZ CTA ═══════════ */
+  .quiz-cta-section {
+    background: linear-gradient(135deg, var(--brown) 0%, #4A3228 100%);
+    padding: 100px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .quiz-cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(196,144,138,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(184,149,106,0.1) 0%, transparent 50%);
+  }
+  .quiz-cta-content {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .quiz-cta-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 18px;
+  }
+  .quiz-cta-content p {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: var(--rose-light);
+    font-weight: 300;
+    margin-bottom: 36px;
+  }
+  .btn-light {
+    display: inline-block;
+    padding: 16px 50px;
+    border: 1px solid var(--gold-light);
+    color: var(--gold-light);
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.74rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: all 0.4s;
+    cursor: pointer;
+    background: transparent;
+  }
+  .btn-light:hover {
+    background: var(--gold-light);
+    color: var(--brown);
+  }
+
+  /* ═══════════ INGREDIENTS ═══════════ */
+  .ingredients {
+    padding: 100px 50px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .ingredient-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 36px;
+  }
+  .ingredient-tags span {
+    padding: 10px 22px;
+    border: 1px solid rgba(184,149,106,0.2);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 300;
+    transition: all 0.4s;
+  }
+  .ingredient-tags span:hover {
+    background: rgba(184,149,106,0.08);
+    border-color: var(--gold);
+  }
+
+  /* ═══════════ TESTIMONIALS ═══════════ */
+  .testimonials {
+    padding: 100px 50px;
+    max-width: 1050px;
+    margin: 0 auto;
+  }
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 50px;
+  }
+  .testimonial-card {
+    padding: 36px;
+    background: var(--cream-light);
+    border-left: 2px solid var(--gold-light);
+  }
+  .testimonial-card .qm {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    color: var(--rose-light);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .testimonial-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.9;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+  .testimonial-card .author {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  /* ═══════════ FOOTER ═══════════ */
+  footer {
+    padding: 50px;
+    border-top: 1px solid rgba(184,149,106,0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: var(--brown);
+  }
+  .footer-links {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy {
+    font-size: 0.7rem;
+    color: var(--text-light);
+    font-weight: 300;
+  }
+
+  /* ═══════════ QUIZ MODAL ═══════════ */
+  .quiz-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(61,43,31,0.5);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .quiz-overlay.active {
+    display: flex;
+    opacity: 1;
+  }
+  .quiz-modal {
+    background: var(--cream);
+    width: 94%;
+    max-width: 680px;
+    max-height: 92vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 50px 36px;
+    animation: modalIn 0.5s ease;
+  }
+  .quiz-modal::-webkit-scrollbar { width: 4px; }
+  .quiz-modal::-webkit-scrollbar-thumb { background: var(--gold-light); border-radius: 2px; }
+
+  .quiz-close {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: color 0.3s;
+    line-height: 1;
+  }
+  .quiz-close:hover { color: var(--brown); }
+
+  .quiz-header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .quiz-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 300;
+    color: var(--brown);
+    margin-bottom: 8px;
+  }
+  .quiz-header p {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-weight: 300;
+  }
+
+  .quiz-progress {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 34px;
+  }
+  .quiz-progress-dot {
+    height: 3px;
+    border-radius: 2px;
+    background: var(--rose-light);
+    transition: all 0.5s;
+  }
+  .quiz-progress-dot.active {
+    background: var(--gold);
+  }
+
+  .quiz-options {
+    display: grid;
+    gap: 12px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .quiz-options.cols-2 { grid-template-columns: 1fr 1fr; }
+  .quiz-options.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .quiz-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 24px 16px;
+    border: 1.5px solid rgba(184,149,106,0.15);
+    border-radius: 4px;
+    background: var(--cream-light);
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative;
+    text-align: center;
+  }
+  .quiz-option:hover {
+    border-color: rgba(184,149,106,0.35);
+  }
+  .quiz-option.selected {
+    border-color: var(--gold);
+    background: rgba(184,149,106,0.06);
+    box-shadow: 0 6px 24px rgba(184,149,106,0.1);
+    transform: translateY(-2px);
+  }
+  .quiz-option.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: white;
+    font-size: 0.58rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .quiz-option .opt-icon { font-size: 1.6rem; }
+  .quiz-option .opt-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--brown);
+  }
+  .quiz-option .opt-desc {
+    font-size: 0.68rem;
+    color: var(--text-light);
+    font-weight: 300;
+    line-height: 1.4;
+  }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 34px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .quiz-back {
+    padding: 8px 16px;
+    border: none;
+    background: transparent;
+    color: var(--text-light);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.76rem;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    font-weight: 300;
+  }
+  .quiz-next {
+    padding: 13px 36px;
+    border: 1px solid var(--gold);
+    background: var(--gold);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 400;
+    transition: all 0.3s;
+  }
+  .quiz-next:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .quiz-next:not(:disabled):hover {
+    background: var(--brown);
+    border-color: var(--brown);
+  }
+
+  /* RESULTS */
+  .results-summary {
+    display: inline-flex;
+    gap: 18px;
+    padding: 12px 24px;
+    background: rgba(184,149,106,0.06);
+    border: 1px solid rgba(184,149,106,0.12);
+    border-radius: 4px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .results-summary span {
+    font-size: 0.7rem;
+    color: var(--text-light);
+    font-weight: 300;
+  }
+  .results-summary strong {
+    color: var(--brown);
+    font-weight: 500;
+  }
+
+  .result-card {
+    background: var(--cream-light);
+    border: 1px solid rgba(184,149,106,0.12);
+    border-radius: 4px;
+    padding: 28px 24px;
+    margin-bottom: 14px;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(92,64,51,0.06);
+  }
+  .result-card-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+  .result-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .result-card-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .result-card-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .result-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--brown);
+    margin: 0 0 2px;
+  }
+  .result-card .match-label {
+    font-size: 0.67rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .result-card .price-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .result-card .desc {
+    font-size: 0.82rem;
+    line-height: 1.8;
+    color: var(--text-light);
+    font-weight: 300;
+    margin-bottom: 12px;
+  }
+  .result-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .result-tags span {
+    padding: 4px 12px;
+    border: 1px solid rgba(184,149,106,0.18);
+    border-radius: 2px;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .routine-box {
+    background: var(--cream-light);
+    border: 1px solid rgba(184,149,106,0.15);
+    border-radius: 4px;
+    padding: 28px;
+    margin-top: 24px;
+  }
+  .routine-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--brown);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .routine-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    margin-top: 18px;
+  }
+  .routine-section-title span:first-child { font-size: 1rem; }
+  .routine-section-title span:last-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--brown);
+    font-weight: 500;
+  }
+  .routine-steps {
+    padding-left: 16px;
+    border-left: 2px solid var(--rose-light);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .routine-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: rgba(245,240,232,0.6);
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: var(--text);
+  }
+  .routine-step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.82rem;
+    color: var(--gold);
+    font-weight: 500;
+    min-width: 24px;
+  }
+
+  /* ═══════════ ANIMATIONS ═══════════ */
+  @keyframes floatIn {
+    0% { opacity: 0; transform: translateY(-28px) scale(0.92); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(28px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.96) translateY(16px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes petalFall {
+    0% { opacity: 0; transform: translateY(-20px) rotate(0deg); }
+    10% { opacity: 0.5; }
+    90% { opacity: 0.5; }
+    100% { opacity: 0; transform: translateY(100vh) rotate(360deg); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: all 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0;
+    animation: petalFall linear forwards;
+  }
+
+  /* ═══════════ RESPONSIVE ═══════════ */
+  @media (max-width: 768px) {
+    nav { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .nav-mobile-btn { display: flex; }
+    .philosophy { grid-template-columns: 1fr; gap: 30px; padding: 70px 24px; }
+    .philosophy-visual { height: 260px; }
+    .petal-circle { width: 220px; height: 220px; }
+    .products-section { padding: 70px 24px; }
+    .products-grid { grid-template-columns: 1fr; gap: 20px; }
+    .quiz-cta-section { padding: 70px 24px; }
+    .ingredients { padding: 70px 24px; }
+    .testimonials { padding: 70px 24px; }
+    .testimonial-grid { grid-template-columns: 1fr; }
+    footer { padding: 30px 24px; flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+    .quiz-modal { padding: 36px 20px; }
+    .quiz-options.cols-3 { grid-template-columns: 1fr 1fr; }
+    .badges { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <a href="#" class="nav-brand">FIORE</a>
+    <ul class="nav-links">
+      <li><a href="#about">Sobre</a></li>
+      <li><a href="#products">Produtos</a></li>
+      <li><a href="#ingredients">Ingredientes</a></li>
+      <li><a href="#reviews">Depoimentos</a></li>
+      <li><a onclick="openQuiz()" style="cursor:pointer">Skin Quiz</a></li>
+    </ul>
+    <button class="nav-mobile-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-logo"><img src="./logo.png" alt="Fiore Cosmetics"></div>
+      <h1 class="hero-title">FIORE</h1>
+      <p class="hero-subtitle">Cosmetics</p>
+      <p class="hero-tagline">A beleza que floresce de dentro para fora, com a pureza da natureza em cada fórmula.</p>
+      <a class="btn-primary hero-cta" onclick="openQuiz()">Descubra seu produto ideal</a>
+    </div>
+    <div class="scroll-indicator">
+      <span>Explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="philosophy reveal" id="about">
+    <div class="philosophy-text">
+      <div class="divider" style="justify-content:flex-start;margin-bottom:24px;">
+        <div class="divider-line"></div>
+        <div class="divider-diamond"></div>
+      </div>
+      <h2>Onde a natureza<br>encontra a <em>elegância</em></h2>
+      <p>Cada produto Fiore nasce da fusão entre os mais puros ingredientes botânicos e a ciência dermatológica avançada. A verdadeira beleza floresce quando cuidamos da pele com respeito e gentileza.</p>
+      <p>Formulações desenvolvidas com extratos florais selecionados das melhores fontes naturais do mundo.</p>
+      <div class="badges">
+        <div class="badge"><div class="badge-icon">🌱</div> Vegano</div>
+        <div class="badge"><div class="badge-icon">🐰</div> Cruelty-Free</div>
+        <div class="badge"><div class="badge-icon">🌿</div> Natural</div>
+        <div class="badge"><div class="badge-icon">♻️</div> Sustentável</div>
+      </div>
+    </div>
+    <div class="philosophy-visual">
+      <div class="petal-circle"></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products-section reveal" id="products">
+    <div class="section-header">
+      <div class="divider" style="margin-bottom:24px;">
+        <div class="divider-line"></div>
+        <div class="divider-diamond"></div>
+        <div class="divider-line"></div>
+      </div>
+      <h2>Nossa Coleção</h2>
+      <p>Beleza natural, resultados extraordinários</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal">
+        <div class="product-icon" style="background:linear-gradient(135deg,#F5E6E0,#E8C5C0)">🌹</div>
+        <h3>Sérum Rosa Damascena</h3>
+        <p>Hidratação profunda com ácido hialurônico botânico e extrato de rosa.</p>
+        <span class="price">R$ 189,90</span>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon" style="background:linear-gradient(135deg,#EDCDC6,#D4A59A)">💋</div>
+        <h3>Lip Oil Pétala</h3>
+        <p>Cor vibrante e nutrição intensa com óleo de jojoba e manteiga de karité.</p>
+        <span class="price">R$ 79,90</span>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon" style="background:linear-gradient(135deg,#EDE7F6,#D4C8E0)">👁️</div>
+        <h3>Creme Contorno dos Olhos</h3>
+        <p>Peptídeos florais com vitamina E para revitalizar o olhar.</p>
+        <span class="price">R$ 149,90</span>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon" style="background:linear-gradient(135deg,#E8F5E9,#D4E8D0)">🌿</div>
+        <h3>Gel-Creme Controle Floral</h3>
+        <p>Niacinamida com aloe vera. Controla a oleosidade sem ressecar.</p>
+        <span class="price">R$ 119,90</span>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon" style="background:linear-gradient(135deg,#FFF8E1,#F5ECD0)">☀️</div>
+        <h3>Protetor Solar FPS 50</h3>
+        <p>Proteção UVA/UVB com toque seco e extrato de jasmim. Glow natural.</p>
+        <span class="price">R$ 129,90</span>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon" style="background:linear-gradient(135deg,#E8E0F0,#D0C4E0)">🌙</div>
+        <h3>Óleo Noturno Renovador</h3>
+        <p>Blend de rosa mosqueta, argan e retinol botânico para reparação noturna.</p>
+        <span class="price">R$ 199,90</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ CTA -->
+  <section class="quiz-cta-section reveal" id="quiz-cta">
+    <div class="quiz-cta-content">
+      <div style="font-size:2.8rem;margin-bottom:20px">🌸</div>
+      <h2>Não sabe qual produto escolher?</h2>
+      <p>Faça nosso Skin Quiz gratuito em menos de 1 minuto e descubra a rotina Fiore perfeita para o seu tipo de pele.</p>
+      <button class="btn-light" onclick="openQuiz()">Fazer o Skin Quiz →</button>
+    </div>
+  </section>
+
+  <!-- INGREDIENTS -->
+  <section class="ingredients reveal" id="ingredients">
+    <div class="section-header">
+      <div class="divider" style="margin-bottom:24px;">
+        <div class="divider-line"></div>
+        <div class="divider-diamond"></div>
+        <div class="divider-line"></div>
+      </div>
+      <h2>Ingredientes que a natureza escolheu</h2>
+      <p>Ativos puros, cultivados de forma sustentável</p>
+    </div>
+    <div class="ingredient-tags">
+      <span>Rosa Damascena</span>
+      <span>Ácido Hialurônico</span>
+      <span>Vitamina C</span>
+      <span>Óleo de Jojoba</span>
+      <span>Manteiga de Karité</span>
+      <span>Aloe Vera</span>
+      <span>Camomila</span>
+      <span>Niacinamida</span>
+      <span>Retinol Botânico</span>
+      <span>Rosa Mosqueta</span>
+      <span>Argila Rosa</span>
+      <span>Pantenol</span>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials reveal" id="reviews">
+    <div class="section-header">
+      <div class="divider" style="margin-bottom:24px;">
+        <div class="divider-line"></div>
+        <div class="divider-diamond"></div>
+        <div class="divider-line"></div>
+      </div>
+      <h2>O que dizem sobre nós</h2>
+      <p>Histórias reais de pele transformada</p>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card reveal">
+        <div class="qm">"</div>
+        <p>Minha pele nunca esteve tão hidratada e luminosa. O Sérum Floral virou item essencial na minha rotina.</p>
+        <span class="author">— Mariana S., São Paulo</span>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="qm">"</div>
+        <p>Amo saber que estou usando produtos naturais e cruelty-free sem abrir mão da qualidade. Fiore é perfeita.</p>
+        <span class="author">— Camila R., Florianópolis</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">FIORE COSMETICS</div>
+    <div class="footer-links">
+      <a href="#">Instagram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">Política de Privacidade</a>
+    </div>
+    <div class="footer-copy">© 2026 Fiore Cosmetics. Todos os direitos reservados.</div>
+  </footer>
+
+  <!-- QUIZ MODAL -->
+  <div class="quiz-overlay" id="quizOverlay">
+    <div class="quiz-modal" id="quizModal">
+      <button class="quiz-close" onclick="closeQuiz()">×</button>
+      <div id="quizContent"></div>
+    </div>
+  </div>
+
+<script>
+// ═══════════ NAV SCROLL ═══════════
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ═══════════ SCROLL REVEAL ═══════════
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// ═══════════ SMOOTH SCROLL ═══════════
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// ═══════════ FLOATING PETALS ═══════════
+function createPetal() {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = ['✿','❀','✾','❁'][Math.floor(Math.random()*4)];
+  p.style.left = Math.random()*100 + 'vw';
+  p.style.fontSize = (0.5 + Math.random()*0.7) + 'rem';
+  p.style.color = ['#C4908A','#B8956A','#E8C5C0','#D4B896'][Math.floor(Math.random()*4)];
+  p.style.animationDuration = (9 + Math.random()*9) + 's';
+  document.body.appendChild(p);
+  setTimeout(() => p.remove(), 18000);
+}
+setInterval(createPetal, 3500);
+
+// ═══════════ QUIZ SYSTEM ═══════════
+const PRODUCTS = [
+  { id:"serum-rosa", name:"Sérum Rosa Damascena", emoji:"🌹", price:"R$ 189,90", desc:"Hidratação profunda com ácido hialurônico botânico e extrato de rosa damascena. Restaura a barreira cutânea.", tags:["hidratação","luminosidade","anti-idade"], skinTypes:["seca","normal","mista"], concerns:["ressecamento","opacidade","rugas","manchas"], ages:["25-34","35-44","45+"], routine:["dia","noite"], gradient:"linear-gradient(135deg,#F5E6E0,#E8C5C0)" },
+  { id:"serum-vitc", name:"Sérum Iluminador Vit. C", emoji:"✨", price:"R$ 169,90", desc:"Vitamina C estabilizada com camomila. Uniformiza o tom e combate manchas.", tags:["luminosidade","antimanchas","proteção"], skinTypes:["normal","mista","oleosa"], concerns:["manchas","opacidade","acne"], ages:["18-24","25-34","35-44"], routine:["dia"], gradient:"linear-gradient(135deg,#FFF3E0,#F5E6D0)" },
+  { id:"hidratante", name:"Hidratante Pétalas de Seda", emoji:"🌸", price:"R$ 139,90", desc:"Textura leve com manteiga de karité e óleo de jojoba. Nutrição intensa sem pesar.", tags:["hidratação","nutrição","leveza"], skinTypes:["seca","normal"], concerns:["ressecamento","sensibilidade"], ages:["18-24","25-34","35-44","45+"], routine:["dia","noite"], gradient:"linear-gradient(135deg,#FCE4EC,#F8D0D8)" },
+  { id:"gel-creme", name:"Gel-Creme Controle Floral", emoji:"🌿", price:"R$ 119,90", desc:"Niacinamida com aloe vera e hamamélis. Controla oleosidade e reduz poros.", tags:["controle","poros","matificante"], skinTypes:["oleosa","mista"], concerns:["oleosidade","poros","acne"], ages:["18-24","25-34","35-44"], routine:["dia","noite"], gradient:"linear-gradient(135deg,#E8F5E9,#D4E8D0)" },
+  { id:"contorno", name:"Creme Contorno dos Olhos", emoji:"👁️", price:"R$ 149,90", desc:"Peptídeos florais com vitamina E e cafeína vegetal. Reduz olheiras e linhas finas.", tags:["anti-idade","olheiras","firmeza"], skinTypes:["seca","normal","mista","oleosa"], concerns:["rugas","olheiras"], ages:["25-34","35-44","45+"], routine:["dia","noite"], gradient:"linear-gradient(135deg,#EDE7F6,#D4C8E0)" },
+  { id:"lip-oil", name:"Lip Oil Pétala", emoji:"💋", price:"R$ 79,90", desc:"Óleo labial com rosa mosqueta e vitamina E. Cor vibrante e nutrição duradoura.", tags:["lábios","nutrição","cor"], skinTypes:["seca","normal","mista","oleosa"], concerns:["ressecamento"], ages:["18-24","25-34","35-44","45+"], routine:["dia"], gradient:"linear-gradient(135deg,#EDCDC6,#D4A59A)" },
+  { id:"tonico", name:"Tônico Calmante Camomila", emoji:"🍃", price:"R$ 89,90", desc:"Água floral de camomila com pantenol. Acalma, reduz vermelhidão e prepara a pele.", tags:["calmante","sensibilidade","prep"], skinTypes:["seca","normal","mista"], concerns:["sensibilidade","vermelhidao"], ages:["18-24","25-34","35-44","45+"], routine:["dia","noite"], gradient:"linear-gradient(135deg,#F1F8E9,#E0EDD5)" },
+  { id:"mascara", name:"Máscara Detox Argila Rosa", emoji:"🪷", price:"R$ 99,90", desc:"Argila rosa com hibisco. Desintoxica, minimiza poros e renova a pele.", tags:["detox","poros","renovação"], skinTypes:["oleosa","mista","normal"], concerns:["oleosidade","poros","acne","opacidade"], ages:["18-24","25-34","35-44"], routine:["noite"], gradient:"linear-gradient(135deg,#FCE4EC,#F0D0D8)" },
+  { id:"protetor", name:"Protetor Solar Floral FPS 50", emoji:"☀️", price:"R$ 129,90", desc:"Proteção UVA/UVB com toque seco e jasmim. Glow natural sem oleosidade.", tags:["proteção solar","glow","diário"], skinTypes:["seca","normal","mista","oleosa"], concerns:["manchas","rugas","oleosidade"], ages:["18-24","25-34","35-44","45+"], routine:["dia"], gradient:"linear-gradient(135deg,#FFF8E1,#F5ECD0)" },
+  { id:"oleo-noturno", name:"Óleo Noturno Renovador", emoji:"🌙", price:"R$ 199,90", desc:"Rosa mosqueta, argan e retinol botânico. Reparação celular profunda durante o sono.", tags:["anti-idade","reparação","noturno"], skinTypes:["seca","normal","mista"], concerns:["rugas","manchas","ressecamento","opacidade"], ages:["35-44","45+"], routine:["noite"], gradient:"linear-gradient(135deg,#E8E0F0,#D0C4E0)" },
+];
+
+const STEPS = [
+  { id:"skinType", q:"Qual é o seu tipo de pele?", sub:"Selecione o que mais descreve sua pele no dia a dia", type:"single", cols:2,
+    opts:[
+      { v:"seca", l:"Seca", i:"🏜️", d:"Repuxa, descama ou fica áspera" },
+      { v:"normal", l:"Normal", i:"✨", d:"Equilibrada, sem excesso de óleo" },
+      { v:"mista", l:"Mista", i:"🎭", d:"Oleosa na zona T, seca nas bochechas" },
+      { v:"oleosa", l:"Oleosa", i:"💧", d:"Brilho excessivo e poros dilatados" },
+    ]},
+  { id:"concerns", q:"Quais são suas principais preocupações?", sub:"Selecione até 3 opções", type:"multi", max:3, cols:3,
+    opts:[
+      { v:"acne", l:"Acne", i:"🔴" },
+      { v:"rugas", l:"Rugas", i:"〰️" },
+      { v:"manchas", l:"Manchas", i:"🎨" },
+      { v:"oleosidade", l:"Oleosidade", i:"💦" },
+      { v:"ressecamento", l:"Ressecamento", i:"🌵" },
+      { v:"sensibilidade", l:"Sensibilidade", i:"🌡️" },
+      { v:"opacidade", l:"Sem viço", i:"😶" },
+      { v:"poros", l:"Poros", i:"🔍" },
+      { v:"olheiras", l:"Olheiras", i:"👀" },
+    ]},
+  { id:"age", q:"Qual é a sua faixa etária?", sub:"Para recomendar a potência ideal dos ativos", type:"single", cols:2,
+    opts:[
+      { v:"18-24", l:"18–24", i:"🌱", d:"Prevenção" },
+      { v:"25-34", l:"25–34", i:"🌿", d:"Primeiros sinais" },
+      { v:"35-44", l:"35–44", i:"🌷", d:"Tratamento" },
+      { v:"45+", l:"45+", i:"🌺", d:"Rejuvenescimento" },
+    ]},
+  { id:"routine", q:"Quando vai usar os produtos?", sub:"Para montar sua rotina ideal", type:"multi", max:2, cols:2,
+    opts:[
+      { v:"dia", l:"Rotina do Dia", i:"☀️", d:"Proteção e hidratação" },
+      { v:"noite", l:"Rotina da Noite", i:"🌙", d:"Reparação e tratamento" },
+    ]},
+];
+
+let quizStep = -1; // -1 = welcome
+let answers = { skinType:null, concerns:[], age:null, routine:[] };
+let results = null;
+
+function openQuiz() {
+  quizStep = -1;
+  answers = { skinType:null, concerns:[], age:null, routine:[] };
+  results = null;
+  document.getElementById('quizOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+  renderQuiz();
+}
+
+function closeQuiz() {
+  document.getElementById('quizOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('quizOverlay').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeQuiz();
+});
+
+function getRecommendations() {
+  return PRODUCTS.map(p => {
+    let s = 0;
+    if (p.skinTypes.includes(answers.skinType)) s += 35;
+    const mc = answers.concerns.filter(c => p.concerns.includes(c));
+    if (answers.concerns.length > 0) s += (mc.length / answers.concerns.length) * 40;
+    if (p.ages.includes(answers.age)) s += 15;
+    if (answers.routine.some(r => p.routine.includes(r))) s += 10;
+    return { product:p, score:Math.round(s) };
+  }).sort((a,b) => b.score - a.score).filter(r => r.score >= 40);
+}
+
+function renderQuiz() {
+  const el = document.getElementById('quizContent');
+  document.getElementById('quizModal').scrollTop = 0;
+
+  // WELCOME
+  if (quizStep === -1 && !results) {
+    el.innerHTML = `
+      <div style="text-align:center">
+        <div style="font-size:3rem;margin-bottom:20px">🌸</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:300;color:#5C4033;margin-bottom:10px;line-height:1.3">
+          Descubra sua rotina<br><em style="color:#C4908A">perfeita</em> de beleza
+        </h2>
+        <p style="font-size:0.88rem;color:#8A7668;font-weight:300;line-height:1.8;max-width:400px;margin:0 auto 32px">
+          Responda 4 perguntas rápidas sobre sua pele e receba recomendações personalizadas Fiore.
+        </p>
+        <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+        <button class="btn-primary" style="margin-top:28px" onclick="quizStep=0;renderQuiz()">Começar Análise</button>
+        <p style="margin-top:16px;font-size:0.7rem;color:#8A7668;font-weight:300;opacity:0.7">⏱ Menos de 1 minuto</p>
+      </div>`;
+    return;
+  }
+
+  // RESULTS
+  if (results) {
+    const top = results.slice(0, 5);
+    const skinLabel = {seca:'Seca',normal:'Normal',mista:'Mista',oleosa:'Oleosa'}[answers.skinType];
+    const dayProds = top.filter(r => answers.routine.includes('dia') && r.product.routine.includes('dia'));
+    const nightProds = top.filter(r => answers.routine.includes('noite') && r.product.routine.includes('noite'));
+
+    let html = `<div style="text-align:center">
+      <div style="font-size:2.2rem;margin-bottom:14px">✨</div>
+      <div class="quiz-header">
+        <h2>Seus produtos <em style="color:#C4908A">ideais</em></h2>
+        <p>Encontramos ${top.length} produtos para seu perfil</p>
+      </div>
+      <div class="results-summary">
+        <span>Pele: <strong>${skinLabel}</strong></span>
+        <span>Idade: <strong>${answers.age}</strong></span>
+        <span>Foco: <strong>${answers.concerns.length} preocupações</strong></span>
+      </div>
+    </div>
+    <div class="divider" style="margin-bottom:24px"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>`;
+
+    top.forEach(r => {
+      const ml = r.score >= 85 ? 'Perfeito pra você' : r.score >= 65 ? 'Ótima opção' : 'Pode te ajudar';
+      const mc = r.score >= 85 ? '#4CAF50' : r.score >= 65 ? '#B8956A' : '#8A7668';
+      html += `<div class="result-card">
+        <div class="result-card-bar" style="background:${r.product.gradient}"></div>
+        <div class="result-card-top">
+          <div class="result-card-info">
+            <div class="result-card-icon" style="background:${r.product.gradient}">${r.product.emoji}</div>
+            <div>
+              <h3>${r.product.name}</h3>
+              <span class="match-label" style="color:${mc}">${ml} — ${r.score}% match</span>
+            </div>
+          </div>
+          <span class="price-tag">${r.product.price}</span>
+        </div>
+        <p class="desc">${r.product.desc}</p>
+        <div class="result-tags">${r.product.tags.map(t => `<span>${t}</span>`).join('')}</div>
+      </div>`;
+    });
+
+    // Routine
+    if (dayProds.length || nightProds.length) {
+      html += `<div class="routine-box"><h3>Sua Rotina Fiore</h3>
+        <div class="divider" style="margin-bottom:16px"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>`;
+      if (dayProds.length) {
+        html += `<div class="routine-section-title"><span>☀️</span><span>Manhã</span></div><div class="routine-steps">`;
+        dayProds.forEach((r,i) => { html += `<div class="routine-step"><span class="routine-step-num">${i+1}º</span>${r.product.emoji} ${r.product.name}</div>`; });
+        html += `</div>`;
+      }
+      if (nightProds.length) {
+        html += `<div class="routine-section-title"><span>🌙</span><span>Noite</span></div><div class="routine-steps">`;
+        nightProds.forEach((r,i) => { html += `<div class="routine-step"><span class="routine-step-num">${i+1}º</span>${r.product.emoji} ${r.product.name}</div>`; });
+        html += `</div>`;
+      }
+      html += `</div>`;
+    }
+
+    html += `<div style="text-align:center;margin-top:30px">
+      <button class="btn-primary" onclick="quizStep=-1;answers={skinType:null,concerns:[],age:null,routine:[]};results=null;renderQuiz()">Refazer Análise</button>
+      <p style="margin-top:16px;font-size:0.72rem;color:#8A7668;font-weight:300;font-style:italic">A beleza que floresce de dentro para fora 🌸</p>
+    </div>`;
+
+    el.innerHTML = html;
+    return;
+  }
+
+  // QUIZ STEP
+  const step = STEPS[quizStep];
+  const key = step.id;
+
+  let html = `<div class="quiz-progress">${STEPS.map((_,i) => `<div class="quiz-progress-dot ${i<=quizStep?'active':''}" style="width:${i<=quizStep?'28px':'16px'}"></div>`).join('')}</div>`;
+
+  html += `<div class="quiz-header"><h2>${step.q}</h2><p>${step.sub}</p></div>`;
+
+  html += `<div class="quiz-options cols-${step.cols}">`;
+  step.opts.forEach(opt => {
+    const sel = step.type === 'single' ? answers[key] === opt.v : (answers[key]||[]).includes(opt.v);
+    html += `<div class="quiz-option ${sel?'selected':''}" onclick="selectOption('${key}','${opt.v}','${step.type}',${step.max||0})">
+      <span class="opt-icon">${opt.i}</span>
+      <span class="opt-label">${opt.l}</span>
+      ${opt.d ? `<span class="opt-desc">${opt.d}</span>` : ''}
+    </div>`;
+  });
+  html += `</div>`;
+
+  const canNext = step.type === 'single' ? answers[key] !== null : (answers[key]||[]).length > 0;
+  html += `<div class="quiz-nav">
+    <button class="quiz-back" style="opacity:${quizStep===0?0.3:1};pointer-events:${quizStep===0?'none':'auto'}" onclick="quizStep--;renderQuiz()">← Voltar</button>
+    ${step.type === 'multi' ? `<button class="quiz-next" ${canNext?'':'disabled'} onclick="nextStep()">${quizStep===STEPS.length-1?'Ver Resultados':'Próximo →'}</button>` : ''}
+  </div>`;
+
+  el.innerHTML = html;
+}
+
+function selectOption(key, val, type, max) {
+  if (type === 'single') {
+    answers[key] = val;
+    setTimeout(() => nextStep(), 350);
+  } else {
+    const arr = answers[key] || [];
+    if (arr.includes(val)) {
+      answers[key] = arr.filter(v => v !== val);
+    } else if (arr.length < max) {
+      answers[key] = [...arr, val];
+    }
+  }
+  renderQuiz();
+}
+
+function nextStep() {
+  if (quizStep < STEPS.length - 1) {
+    quizStep++;
+  } else {
+    results = getRecommendations();
+  }
+  renderQuiz();
+}
+</script>
+</body>
+</html>
